@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Posada Vientos de Belgrano</title>
-<meta name="claude:search" content="Sitio web de demostración de una posada en Villa General Belgrano, Córdoba. Se ven las habitaciones con fotos y recorridos en video, los espacios comunes, los alrededores y el mapa, y se arma una consulta por WhatsApp con calendario. Cielo azul, marrón del logo, bloques de color; cada parte se despliega una vez al bajar. Hotel, hospedaje, cabañas, landing page.">
 <meta name="description" content="Posada en Villa General Belgrano, Córdoba. Habitaciones para dos y departamentos para la familia, con desayuno incluido, pileta y jardín.">
 <meta name="theme-color" content="#1a57a3">
 <meta name="robots" content="noindex">
@@ -222,7 +221,7 @@ select.caja{-webkit-appearance:none;appearance:none;padding-right:34px;text-over
 .collage span{padding:60px 18px 14px;font:clamp(20px,1.9vw,27px)/1.15 var(--t)}
 .collage .a{grid-column:1/8;aspect-ratio:4/3}.collage .b{grid-column:8/13;aspect-ratio:4/5;margin-top:9vw}.collage .c{grid-column:2/8;aspect-ratio:4/3;margin-top:-8vw}
 .collage .d{grid-column:1/8;aspect-ratio:4/3}.collage .t{grid-column:8/13;aspect-ratio:1;align-self:end}.collage .t img{object-position:6% 50%}
-.collage .k{grid-column:1/9;aspect-ratio:3/2}.collage .k.solo{grid-column:1/13;aspect-ratio:2/1}.collage .m{grid-column:9/13}
+.collage .k{grid-column:1/13;aspect-ratio:2/1}.collage .m{grid-column:1/13;aspect-ratio:16/10}.collage .m span{font-size:clamp(24px,3vw,44px)}
 .collage p{grid-column:8/13;align-self:center;font-size:clamp(20px,2vw,28px);line-height:1.4}
 .pano{position:relative;height:min(92vh,54vw);overflow:hidden}
 .pano>div,.pano>div>div{height:100%;overflow:hidden}
@@ -305,8 +304,8 @@ footer a{display:inline-block;padding:6px 0;overflow-wrap:anywhere;text-underlin
    El navegador arma cada bloque recién cuando está por entrar en pantalla: la portada aparece en la mitad de tiempo.
    Las medidas son aproximadas; al llegar a cada bloque se usa la real. */
 .frase,.vista,.datos,.hojas,.serv,.collage,.pano,.llegar,.cierre,footer{content-visibility:auto}
-.frase{contain-intrinsic-size:auto 640px}.datos{contain-intrinsic-size:auto 600px}.serv{contain-intrinsic-size:auto 150px}.collage{contain-intrinsic-size:auto 2510px}.llegar{contain-intrinsic-size:auto 900px}footer{contain-intrinsic-size:auto 380px}
-@media(max-width:899px){.frase{contain-intrinsic-size:auto 390px}.datos{contain-intrinsic-size:auto 610px}.hojas{contain-intrinsic-size:auto 326vw}.serv{contain-intrinsic-size:auto 440px}.collage{contain-intrinsic-size:auto 460vw}.llegar{contain-intrinsic-size:auto 1230px}footer{contain-intrinsic-size:auto 1004px}}
+.frase{contain-intrinsic-size:auto 640px}.datos{contain-intrinsic-size:auto 600px}.serv{contain-intrinsic-size:auto 150px}.collage{contain-intrinsic-size:auto 3300px}.llegar{contain-intrinsic-size:auto 900px}footer{contain-intrinsic-size:auto 380px}
+@media(max-width:899px){.frase{contain-intrinsic-size:auto 390px}.datos{contain-intrinsic-size:auto 610px}.hojas{contain-intrinsic-size:auto 326vw}.serv{contain-intrinsic-size:auto 440px}.collage{contain-intrinsic-size:auto 580vw}.llegar{contain-intrinsic-size:auto 1230px}footer{contain-intrinsic-size:auto 1004px}}
 
 /* ---------- MOVIMIENTO: una vez y queda ---------- */
 .anima .hero .r>span{animation:sube .55s calc(60ms + var(--i,0)*45ms) var(--cu) both}
@@ -378,7 +377,7 @@ footer a{display:inline-block;padding:6px 0;overflow-wrap:anywhere;text-underlin
 .anima .sierras h2 .r>span{opacity:0}
 .anima .sierras h2.ve .r>span{opacity:1;transform:none;transition:opacity .25s,transform .6s var(--cu)}
 .anima .collage button{opacity:0;transform:translateY(-54px) rotate(-5deg)}
-.anima .collage .b button,.anima .collage .t button,.anima .collage .m button{transform:translateY(-54px) rotate(5deg)}
+.anima .collage .b button,.anima .collage .t button{transform:translateY(-54px) rotate(5deg)}
 .anima .collage .ve button{opacity:1;transform:none;transition:opacity .2s,transform .55s var(--cu)}
 .anima .collage p{opacity:0}
 .anima .collage p.ve{opacity:1;transition:opacity .4s}
@@ -442,7 +441,7 @@ body{font-size:17px}
 .hoja .n{padding:50px 14px 12px;font-size:24px}.an .n{padding-inline:var(--g);font-size:30px}
 .hoja .n small{font-size:15px}.an .n small{font-size:16px}
 .serv{grid-template-columns:repeat(3,minmax(0,1fr))}
-.collage{gap:12px}.collage .a{grid-column:1/13}.collage .b{grid-column:4/13;margin-top:0}.collage .c{grid-column:1/11;margin-top:0}.collage .d{grid-column:1/13}.collage .t{grid-column:3/13}.collage .k,.collage .k.solo{grid-column:1/13;aspect-ratio:3/2}.collage .m{grid-column:3/13;aspect-ratio:4/5}.collage p{grid-column:1/-1;padding-top:10px}
+.collage{gap:12px}.collage .a{grid-column:1/13}.collage .b{grid-column:4/13;margin-top:0}.collage .c{grid-column:1/11;margin-top:0}.collage .d{grid-column:1/13}.collage .t{grid-column:3/13}.collage .k{aspect-ratio:3/2}.collage .m{aspect-ratio:4/5}.collage .m img{object-position:14% 50%}.collage p{grid-column:1/-1;padding-top:10px}
 .pano{height:118vw;max-height:88vh}
 .llegar{display:block}
 .mapa{margin-top:38px}
@@ -560,10 +559,11 @@ var f=new FontFace(l[0],a.buffer,{weight:l[1]});document.fonts.add(f);f.load()}c
 <div class="a" data-ve><button data-album="sie" data-k="0"><img src="img/arroyo-720.webp" srcset="img/arroyo-480.webp 480w,img/arroyo-720.webp 720w,img/arroyo-960.webp 960w,img/arroyo-1600.webp 1600w" sizes="(min-width:900px) 56vw,(min-resolution:2.8dppx) 68vw,(min-resolution:2.1dppx) 61vw,92vw" width="720" height="540" alt="Arroyo entre árboles de otoño" loading="lazy" decoding="async" style="background:#756350"><span>El otoño en los arroyos</span></button></div>
 <div class="b" data-ve><button data-album="sie" data-k="1"><img src="img/paseo-720.webp" srcset="img/paseo-480.webp 480w,img/paseo-720.webp 720w,img/paseo-1200.webp 1200w" sizes="(min-width:900px) 34vw,(min-resolution:2.8dppx) 49vw,(min-resolution:2.1dppx) 44vw,66vw" width="720" height="960" alt="Arroyo entre los árboles del Paseo de los Arroyos" loading="lazy" decoding="async" style="background:#676660"><span>Paseo de los Arroyos</span></button></div>
 <div class="c" data-ve><button data-album="sie" data-k="2"><img src="img/lago-720.webp" srcset="img/lago-480.webp 480w,img/lago-720.webp 720w,img/lago-960.webp 960w,img/lago-1600.webp 1600w" sizes="(min-width:900px) 40vw,(min-resolution:2.8dppx) 58vw,(min-resolution:2.1dppx) 51vw,78vw" width="720" height="540" alt="Orilla de un lago serrano con cielo azul" loading="lazy" decoding="async" style="background:#4a85ab"><span>Tarde de lago</span></button></div>
-<p data-ve>Arroyos para caminar, lagos cerca y un cielo distinto cada tarde.</p>
-<div class="d" data-ve><button data-album="sie" data-k="3"><img src="img/dorado-720.webp" srcset="img/dorado-480.webp 480w,img/dorado-720.webp 720w,img/dorado-960.webp 960w,img/dorado-1600.webp 1600w" sizes="(min-width:900px) 56vw,(min-resolution:2.8dppx) 68vw,(min-resolution:2.1dppx) 61vw,92vw" width="720" height="540" alt="Arroyo con piedras y árboles amarillos, con un puente al fondo" loading="lazy" decoding="async" style="background:#a48c5b"><span>El arroyo, vestido de amarillo</span></button></div>
-<div class="t" data-ve><button data-album="sie" data-k="4"><img src="img/tren-720.webp" srcset="img/tren-480.webp 480w,img/tren-720.webp 720w,img/tren-960.webp 960w,img/tren-1600.webp 1600w" sizes="(min-width:900px) 44vw,(min-resolution:2.8dppx) 56vw,(min-resolution:2.1dppx) 50vw,76vw" width="720" height="569" alt="Trencito turístico rojo con pasajeros en una calle arbolada" loading="lazy" decoding="async" style="background:#7c806e"><span>El trencito del pueblo</span></button></div>
-<div class="k solo" data-ve><button data-album="sie" data-k="5"><img src="img/caballos-720.webp" srcset="img/caballos-480.webp 480w,img/caballos-720.webp 720w,img/caballos-960.webp 960w,img/caballos-1600.webp 1600w,img/caballos-2200.webp 2200w" sizes="(min-width:900px) 92vw,(min-resolution:2.8dppx) 68vw,(min-resolution:2.1dppx) 61vw,92vw" width="720" height="454" alt="Dos caballos blancos pastando al pie de las sierras" loading="lazy" decoding="async" style="background:#5e746a"><span>Caballos al pie de las sierras</span></button></div>
+<p data-ve>Arroyos para caminar, lagos cerca y un pueblo que de noche se enciende.</p>
+<div class="m" data-ve><button data-album="sie" data-k="3"><img src="img/centro-720.webp" srcset="img/centro-480.webp 480w,img/centro-720.webp 720w,img/centro-960.webp 960w,img/centro-1600.webp 1600w" sizes="(min-width:900px) 92vw,(min-resolution:2.8dppx) 87vw,(min-resolution:2.1dppx) 78vw,118vw" width="720" height="540" alt="El centro de Villa General Belgrano al anochecer, con la torre del reloj iluminada y gente en la calle principal" loading="lazy" decoding="async" style="background:#4a3a34"><span>El centro, cuando se prenden las luces</span></button></div>
+<div class="d" data-ve><button data-album="sie" data-k="4"><img src="img/dorado-720.webp" srcset="img/dorado-480.webp 480w,img/dorado-720.webp 720w,img/dorado-960.webp 960w,img/dorado-1600.webp 1600w" sizes="(min-width:900px) 56vw,(min-resolution:2.8dppx) 68vw,(min-resolution:2.1dppx) 61vw,92vw" width="720" height="540" alt="Arroyo con piedras y árboles amarillos, con un puente al fondo" loading="lazy" decoding="async" style="background:#a48c5b"><span>El arroyo, vestido de amarillo</span></button></div>
+<div class="t" data-ve><button data-album="sie" data-k="5"><img src="img/tren-720.webp" srcset="img/tren-480.webp 480w,img/tren-720.webp 720w,img/tren-960.webp 960w,img/tren-1600.webp 1600w" sizes="(min-width:900px) 44vw,(min-resolution:2.8dppx) 56vw,(min-resolution:2.1dppx) 50vw,76vw" width="720" height="569" alt="Trencito turístico rojo con pasajeros en una calle arbolada" loading="lazy" decoding="async" style="background:#7c806e"><span>El trencito del pueblo</span></button></div>
+<div class="k" data-ve><button data-album="sie" data-k="6"><img src="img/caballos-720.webp" srcset="img/caballos-480.webp 480w,img/caballos-720.webp 720w,img/caballos-960.webp 960w,img/caballos-1600.webp 1600w,img/caballos-2200.webp 2200w" sizes="(min-width:900px) 92vw,(min-resolution:2.8dppx) 68vw,(min-resolution:2.1dppx) 61vw,92vw" width="720" height="454" alt="Dos caballos blancos pastando al pie de las sierras" loading="lazy" decoding="async" style="background:#5e746a"><span>Caballos al pie de las sierras</span></button></div>
 </div>
 <div class="pano" data-ve><div><div><picture><source media="(max-width:899px) and (orientation:portrait)" srcset="img/pueblo-m960.webp" width="960" height="1143"><img src="img/pueblo-1600.webp" srcset="img/pueblo-720.webp 720w,img/pueblo-1600.webp 1600w,img/pueblo-2400.webp 2400w,img/pueblo-3200.webp 3200w" sizes="max(100vw,188vh)" width="1600" height="786" alt="Villa General Belgrano y las sierras vistas desde el cerro" loading="lazy" decoding="async" style="background:#758da8"></picture></div></div><h3>El pueblo, desde el cerro</h3></div>
 </section>
@@ -588,7 +588,7 @@ var f=new FontFace(l[0],a.buffer,{weight:l[1]});document.fonts.add(f);f.load()}c
 <div><h3>Dónde estamos</h3>Boulevard Lago Traful 80<br>Villa General Belgrano<br>Córdoba, Argentina</div>
 <div><h3>Contacto</h3><a href="tel:+5493546571440">(03546) 15-571440</a><br><a href="tel:+5493546524607">(03546) 15-524607</a><br><a href="mailto:vientosdebelgrano.posada@gmail.com">vientosdebelgrano.posada<wbr>@gmail.com</a></div>
 <div><h3>Seguinos</h3><a href="https://www.instagram.com/vientosdebelgrano/" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.facebook.com/VientosdeBelgrano" target="_blank" rel="noopener">Facebook</a></div>
-<div class="legal"><p>© Posada Vientos de Belgrano. Versión de demostración: los datos de cada alojamiento se confirman antes de publicar.</p>
+<div class="legal"><p>© Posada Vientos de Belgrano.</p>
 <ul><li><a href="legales.html#privacidad">Privacidad</a></li><li><a href="legales.html#uso">Términos de uso</a></li><li><a href="https://autogestion.produccion.gob.ar/consumidores" target="_blank" rel="noopener">Defensa del Consumidor</a></li><li><button id="mov">Ver sin animaciones</button></li></ul>
 <a class="firma" href="https://www.instagram.com/vektro.ar/" target="_blank" rel="noopener" aria-label="Diseñada por Vektro. Instagram: @vektro.ar">Diseñada por <svg xmlns="http://www.w3.org/2000/svg" viewBox="547.5 291 1092.5 119.8" aria-hidden="true"><path fill="#F2F0F1" fill-rule="evenodd" d="M547.5 291.5H601.5L679.5 402L674 410.5H629.3Z M778 291.5H927.5V317H810V338H917.5V361.5H810V384H927.5V410.5H778Z M949 291.5H980V338H993.5L1063.5 291.5H1112L1023.5 347L1116.5 410.5H1069.5L995.5 361L980 367.3V410.5H949Z M1124 291.5H1278.5V317.5H1215.8V410.5H1185V317.5H1124Z M1297 291.5H1411C1440 291.5 1455.5 305.5 1455.5 329.3C1455.5 350 1443.5 363.5 1421.5 366.5L1409.5 367L1462 410.5H1418.5L1368.8 367H1328V410.5H1297ZM1328 317.5V343.5H1411C1420.5 343.5 1425.8 339 1425.8 330.5C1425.8 322 1420.5 317.5 1411 317.5Z M1534 291.2H1579C1620 291.2 1640 311 1640 351C1640 391 1620 410.8 1579 410.8H1534C1493 410.8 1472.7 391 1472.7 351C1472.7 311 1493 291.2 1534 291.2ZM1534 317.5C1512 317.5 1503 327.5 1503 351C1503 374.5 1512 384.3 1534 384.3H1578.5C1600.5 384.3 1609.3 374.5 1609.3 351C1609.3 327.5 1600.5 317.5 1578.5 317.5Z"/><path fill="#A17BFF" d="M703.7 291H760L711 359.5H654.7Z"/></svg><span>@vektro.ar</span></a></div>
 </footer>

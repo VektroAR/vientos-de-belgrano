@@ -183,13 +183,13 @@ const abrirHoja = i => hojas.forEach((h, j) => { h.classList.toggle('abierta', j
 hojas.forEach((h, i) => { h.onpointerenter = e => { if (e.pointerType === 'mouse') abrirHoja(i); }; h.onfocus = () => abrirHoja(i); });
 
 /* ---------- visor de fotos ---------- */
-const T3 = [480, 720, 1200], TL = [480, 720, 960, 1600], APAISADAS = ['pileta', 'desayunador', 'arroyo', 'lago', 'pueblo', 'dorado', 'tren', 'caballos'];
+const T3 = [480, 720, 1200], TL = [480, 720, 960, 1600], APAISADAS = ['pileta', 'desayunador', 'arroyo', 'lago', 'pueblo', 'dorado', 'tren', 'caballos', 'centro'];
 const ALBUM = {
   std: { n: 'Habitación Standard', c: '#24564a', l: [['v', 'std', 'Recorrido'], ['f', 'std-cama', 'La cama', T3], ['f', 'std-escritorio', 'El escritorio', T3], ['f', 'std-otra', 'Otra Standard', T3], ['f', 'std-bano', 'El baño', T3]] },
   sup: { n: 'Habitación Superior', c: '#434c30', l: [['v', 'sup', 'Recorrido'], ['f', 'sup-cama', 'La cama', T3], ['f', 'sup-balcon', 'Hacia el balcón', T3], ['f', 'sup-bano', 'El hidromasaje', T3]] },
   dep: { n: 'Departamento', c: '#762617', l: [['v', 'dep1', 'Planta baja'], ['v', 'dep2', 'Entrepiso'], ['f', 'dep-comedor', 'El comedor', T3], ['f', 'dep-cuchetas', 'Las cuchetas', T3], ['f', 'dep-escalera', 'La escalera', T3], ['f', 'dep-cocina', 'La cocina', T3]] },
   pos: { n: 'La posada', c: '#46280a', l: [['f', 'pileta', 'Pileta', TL], ['f', 'living', 'Sala del hogar', T3], ['f', 'desayunador', 'Salón desayunador', [480, 720, 1080]], ['f', 'galeria', 'Galería', T3], ['f', 'quincho', 'Quincho', T3], ['f', 'casita', 'Casita de madera', T3], ['f', 'rincon', 'Jardín', T3]] },
-  sie: { n: 'Alrededores', c: '#46280a', l: [['f', 'arroyo', 'El otoño en los arroyos', TL], ['f', 'paseo', 'Paseo de los Arroyos', T3], ['f', 'lago', 'Tarde de lago', TL], ['f', 'dorado', 'El arroyo, vestido de amarillo', TL], ['f', 'tren', 'El trencito del pueblo', TL], ['f', 'caballos', 'Caballos al pie de las sierras', TL], ['f', 'pueblo', 'El pueblo, desde el cerro', [720, 1600, 2400]]] }
+  sie: { n: 'Alrededores', c: '#46280a', l: [['f', 'arroyo', 'El otoño en los arroyos', TL], ['f', 'paseo', 'Paseo de los Arroyos', T3], ['f', 'lago', 'Tarde de lago', TL], ['f', 'centro', 'El centro, cuando se prenden las luces', TL], ['f', 'dorado', 'El arroyo, vestido de amarillo', TL], ['f', 'tren', 'El trencito del pueblo', TL], ['f', 'caballos', 'Caballos al pie de las sierras', TL], ['f', 'pueblo', 'El pueblo, desde el cerro', [720, 1600, 2400]]] }
 };
 const visor = $('visor'), rollo = $('rollo'), resto = [barra, document.querySelector('main'), document.querySelector('footer'), fijo];
 let album = null, cual = -1, vuelve = null, guardia = null;
