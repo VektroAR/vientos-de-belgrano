@@ -254,10 +254,11 @@ select.caja{-webkit-appearance:none;appearance:none;padding-right:34px;text-over
 .osm{position:absolute;right:0;bottom:0;padding:7px 10px;background:#ffffffe6;font-size:13px}
 
 /* ---------- cierre ---------- */
-.cierre{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#1c0b14;color:#fff}
+.cierre{--H:max(100vh,560px);position:relative;height:100vh;min-height:560px;overflow:hidden;background:#1c0b14;color:#fff}
 .cielo{position:absolute;bottom:0;--W:max(100vw,133.4vh,748px);width:var(--W);left:calc((100vw - var(--W))*.62)}
 .cielo picture img{width:100%;max-width:none}
-.cielo .viento{left:37%;right:auto;top:33%;width:50%;opacity:.94}
+/* la foto se ancla abajo y puede salirse por arriba: el logo baja lo necesario para verse siempre entero debajo de la barra */
+.cielo .viento{--tope:calc(var(--W)*.75 - var(--H) + var(--barra) + 18px);left:37%;right:auto;top:max(33%,var(--tope));width:min(50%,calc(var(--H)*.9));opacity:.94}
 .cedro{position:absolute;left:53.64%;top:49.15%;width:30.91%;max-width:none}
 .cierre::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(#1c0b1400,#1c0b14c7 75%)}
 .cta{position:absolute;left:max(var(--g),calc(50vw - 620px));right:var(--g);bottom:clamp(56px,11vh,116px);z-index:2}
@@ -266,8 +267,11 @@ select.caja{-webkit-appearance:none;appearance:none;padding-right:34px;text-over
 footer{display:grid;grid-template-columns:200px 1fr 1.5fr .7fr;gap:34px;padding:60px max(var(--g),calc(50vw - 620px)) 40px;background:var(--tinta);color:#f0e2d4}
 footer h3{margin-bottom:8px;color:#fff;font-size:23px}
 footer a{display:inline-block;padding:6px 0;overflow-wrap:anywhere;text-underline-offset:4px}
-.legal{grid-column:1/-1;font-size:14px;color:#cdb8a4}
-.legal button{min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.legal{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 28px;padding-top:20px;border-top:1px solid #ffffff26;font-size:14px;color:#cdb8a4}
+.legal p{flex-basis:100%;margin:0}
+.legal ul{display:flex;flex-wrap:wrap;gap:0 22px;margin:0;padding:0;list-style:none}
+.legal a,.legal button{display:inline-flex;align-items:center;min-height:44px;padding:0;color:inherit;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.legal .firma{gap:9px;text-decoration:none}.firma svg{width:76px;height:auto}.firma span{text-decoration:underline;text-underline-offset:4px}
 .fijo{display:none}
 
 /* ---------- ráfaga al cambiar de sección (compu) ---------- */
@@ -299,8 +303,8 @@ footer a{display:inline-block;padding:6px 0;overflow-wrap:anywhere;text-underlin
    El navegador arma cada bloque recién cuando está por entrar en pantalla: la portada aparece en la mitad de tiempo.
    Las medidas son aproximadas; al llegar a cada bloque se usa la real. */
 .frase,.vista,.datos,.hojas,.serv,.collage,.pano,.llegar,.cierre,footer{content-visibility:auto}
-.frase{contain-intrinsic-size:auto 640px}.datos{contain-intrinsic-size:auto 600px}.serv{contain-intrinsic-size:auto 150px}.collage{contain-intrinsic-size:auto 1150px}.llegar{contain-intrinsic-size:auto 900px}footer{contain-intrinsic-size:auto 330px}
-@media(max-width:899px){.frase{contain-intrinsic-size:auto 390px}.datos{contain-intrinsic-size:auto 610px}.hojas{contain-intrinsic-size:auto 326vw}.serv{contain-intrinsic-size:auto 440px}.collage{contain-intrinsic-size:auto 250vw}.llegar{contain-intrinsic-size:auto 1230px}footer{contain-intrinsic-size:auto 690px}}
+.frase{contain-intrinsic-size:auto 640px}.datos{contain-intrinsic-size:auto 600px}.serv{contain-intrinsic-size:auto 150px}.collage{contain-intrinsic-size:auto 1150px}.llegar{contain-intrinsic-size:auto 900px}footer{contain-intrinsic-size:auto 380px}
+@media(max-width:899px){.frase{contain-intrinsic-size:auto 390px}.datos{contain-intrinsic-size:auto 610px}.hojas{contain-intrinsic-size:auto 326vw}.serv{contain-intrinsic-size:auto 440px}.collage{contain-intrinsic-size:auto 250vw}.llegar{contain-intrinsic-size:auto 1230px}footer{contain-intrinsic-size:auto 1004px}}
 
 /* ---------- MOVIMIENTO: una vez y queda ---------- */
 .anima .hero .r>span{animation:sube .55s calc(60ms + var(--i,0)*45ms) var(--cu) both}
@@ -395,7 +399,7 @@ footer a{display:inline-block;padding:6px 0;overflow-wrap:anywhere;text-underlin
 .quieta *,.quieta *::before,.quieta *::after{animation:none!important;transition:none!important}
 
 @supports(height:1svh){
-.hero{height:calc(100svh - 64px)}.cierre{height:100svh}
+.hero{height:calc(100svh - 64px)}.cierre{--H:max(100svh,560px);height:100svh}
 .casa{--W:max(100vw,94svh)}
 .viento{top:15svh}
 .cab{min-height:45svh;padding-top:calc(var(--barra) + 6svh)}
@@ -417,7 +421,7 @@ footer{grid-template-columns:1fr 1fr}
 .casa{--W:max(150vw,92vh);width:calc(var(--W)*.68);margin-left:calc(50% - var(--W)*.34)}
 .cab{min-height:54vh}
 .cielo{--W:max(217.4vw,133.4vh,748px);width:calc(var(--W)*.46);left:calc((100vw - var(--W)*.46)*.75)}
-.cielo .viento{left:22%;top:23%;width:68%}
+.cielo .viento{left:22%;top:max(23%,var(--tope));width:68%}
 .cedro{display:none}
 @supports(height:1svh){.casa{--W:max(150vw,92svh)}.cab{min-height:54svh}}
 }
@@ -489,11 +493,11 @@ var f=new FontFace(l[0],a.buffer,{weight:l[1]});document.fonts.add(f);f.load()}c
 <header id="barra">
 <a class="marca" href="#inicio" aria-label="Vientos de Belgrano, ir al inicio"><svg class="iso " viewBox="-10 -20 1220 475" aria-hidden="true"><use href="#t0"/><use href="#t1"/><use href="#t2"/></svg><span>Vientos de<br>Belgrano</span></a>
 <nav aria-label="Secciones"><a href="#habitaciones">Habitaciones</a><a href="#posada">La posada</a><a href="#alrededores">Alrededores</a><a href="#llegar">Cómo llegar</a><svg id="raya" viewBox="0 0 80 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5q10-7 19.5 0t19.5 0 19.5 0 19.5 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></nav>
-<a class="btn escri" data-wa href="https://wa.me/5493546524607" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Escribinos</a>
+<a class="btn escri" data-wa href="https://wa.me/5493546571440" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Escribinos</a>
 <button class="hambur" id="hambur" aria-expanded="false" aria-controls="menu"><span>Menú</span><i></i><i></i></button>
 </header>
 <div class="menu" id="menu" role="navigation" aria-label="Menú"><svg class="borde" viewBox="0 0 1440 95" preserveAspectRatio="none" aria-hidden="true"><path d="M0-1H1440V28C1130 104 860 72 620 40S170 14 0 66z"/></svg>
-<div class="menu-in"><svg class="iso " viewBox="-10 -20 1220 475" aria-hidden="true"><use href="#t0"/><use href="#t1"/><use href="#t2"/></svg><a href="#habitaciones" style="--i:0">Habitaciones</a><a href="#posada" style="--i:1">La posada</a><a href="#alrededores" style="--i:2">Alrededores</a><a href="#llegar" style="--i:3">Cómo llegar</a><a class="btn claro" data-wa href="https://wa.me/5493546524607" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Consultar por WhatsApp</a></div></div>
+<div class="menu-in"><svg class="iso " viewBox="-10 -20 1220 475" aria-hidden="true"><use href="#t0"/><use href="#t1"/><use href="#t2"/></svg><a href="#habitaciones" style="--i:0">Habitaciones</a><a href="#posada" style="--i:1">La posada</a><a href="#alrededores" style="--i:2">Alrededores</a><a href="#llegar" style="--i:3">Cómo llegar</a><a class="btn claro" data-wa href="https://wa.me/5493546571440" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Consultar por WhatsApp</a></div></div>
 
 <main>
 <section class="hero" id="inicio">
@@ -522,21 +526,21 @@ var f=new FontFace(l[0],a.buffer,{weight:l[1]});document.fonts.add(f);f.load()}c
 <div class="datos" data-ve><h3><span class="r"><span>Standard</span></span></h3><p class="q">Para dos personas</p>
 <ul><li style="--i:0">Cama matrimonial sommier</li><li style="--i:1">Frigobar, pava eléctrica y té</li><li style="--i:2">TV, caja de seguridad y secador</li><li style="--i:3">Ventilador, calefacción y limpieza diaria</li></ul>
 <div class="minis"><button class="mini" data-album="std" data-k="2"><img src="img/std-escritorio-720.webp" srcset="img/std-escritorio-480.webp 480w,img/std-escritorio-720.webp 720w,img/std-escritorio-1200.webp 1200w" sizes="(min-width:900px) 18vw,(min-resolution:2.8dppx) 36vw,(min-resolution:2.1dppx) 32vw,48vw" width="720" height="960" alt="" loading="lazy" decoding="async" style="background:#7d6356"><span>El escritorio</span></button><button class="mini" data-album="std" data-k="4"><img src="img/std-bano-720.webp" srcset="img/std-bano-480.webp 480w,img/std-bano-720.webp 720w,img/std-bano-1200.webp 1200w" sizes="(min-width:900px) 18vw,(min-resolution:2.8dppx) 36vw,(min-resolution:2.1dppx) 32vw,48vw" width="720" height="960" alt="" loading="lazy" decoding="async" style="background:#536c72"><span>El baño</span></button></div>
-<div class="acc"><a class="btn claro" data-cuarto="Habitación Standard" href="https://wa.me/5493546524607" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Consultar tarifa</a><button class="btn hueco" data-album="std" data-k="1">Ver las 4 fotos</button></div></div>
+<div class="acc"><a class="btn claro" data-cuarto="Habitación Standard" href="https://wa.me/5493546571440" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Consultar tarifa</a><button class="btn hueco" data-album="std" data-k="1">Ver las 4 fotos</button></div></div>
 </article><article class="cuarto rev" style="--c:#56613f"><svg class="ola" viewBox="0 0 1440 95" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24C230 92 520 88 760 50S1210-14 1440 46V96H0z"/></svg>
 <div class="vista" data-ve><button class="f1" data-album="sup" data-k="2" aria-label="Ver las fotos: Habitación Superior"><img src="img/sup-balcon-720.webp" srcset="img/sup-balcon-480.webp 480w,img/sup-balcon-720.webp 720w,img/sup-balcon-960.webp 960w,img/sup-balcon-1200.webp 1200w" sizes="(min-width:900px) 48vw,(min-resolution:2.8dppx) 74vw,(min-resolution:2.1dppx) 66vw,100vw" width="720" height="960" alt="Habitación Superior con paredes verdes, muebles de madera recuperada y salida al balcón" loading="lazy" decoding="async" style="background:#867d6f"><i class="tapa"></i></button>
 <button class="btn claro dentro" data-album="sup" data-k="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Recorrela por dentro<small>8 segundos de video</small></span></button></div>
 <div class="datos" data-ve><h3><span class="r"><span>Superior</span></span></h3><p class="q">Para dos personas, con hidromasaje</p>
 <ul><li style="--i:0">Bañera con hidromasaje</li><li style="--i:1">Balcón privado que mira al jardín</li><li style="--i:2">Aire acondicionado frío-calor y TV</li><li style="--i:3">Frigobar, pava eléctrica y limpieza diaria</li></ul>
 <div class="minis"><button class="mini" data-album="sup" data-k="3"><img src="img/sup-bano-720.webp" srcset="img/sup-bano-480.webp 480w,img/sup-bano-720.webp 720w,img/sup-bano-1200.webp 1200w" sizes="(min-width:900px) 18vw,(min-resolution:2.8dppx) 36vw,(min-resolution:2.1dppx) 32vw,48vw" width="720" height="960" alt="" loading="lazy" decoding="async" style="background:#b39076"><span>El hidromasaje</span></button><button class="mini" data-album="sup" data-k="1"><img src="img/sup-cama-720.webp" srcset="img/sup-cama-480.webp 480w,img/sup-cama-720.webp 720w,img/sup-cama-1200.webp 1200w" sizes="(min-width:900px) 18vw,(min-resolution:2.8dppx) 36vw,(min-resolution:2.1dppx) 32vw,48vw" width="720" height="960" alt="" loading="lazy" decoding="async" style="background:#746a61"><span>La cama</span></button></div>
-<div class="acc"><a class="btn claro" data-cuarto="Habitación Superior" href="https://wa.me/5493546524607" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Consultar tarifa</a><button class="btn hueco" data-album="sup" data-k="1">Ver las 3 fotos</button></div></div>
+<div class="acc"><a class="btn claro" data-cuarto="Habitación Superior" href="https://wa.me/5493546571440" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Consultar tarifa</a><button class="btn hueco" data-album="sup" data-k="1">Ver las 3 fotos</button></div></div>
 </article><article class="cuarto " style="--c:#96321f"><svg class="ola" viewBox="0 0 1440 95" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C140 78 330 86 560 44S1040-22 1440 60V96H0z"/></svg>
 <div class="vista" data-ve><button class="f1" data-album="dep" data-k="1" aria-label="Ver las fotos: Departamento"><img src="img/dep-comedor-720.webp" srcset="img/dep-comedor-480.webp 480w,img/dep-comedor-720.webp 720w,img/dep-comedor-960.webp 960w,img/dep-comedor-1200.webp 1200w" sizes="(min-width:900px) 48vw,(min-resolution:2.8dppx) 74vw,(min-resolution:2.1dppx) 66vw,100vw" width="720" height="960" alt="Departamento con mesa de madera, entrepiso de troncos y ventana al jardín" loading="lazy" decoding="async" style="background:#87674f"><i class="tapa"></i></button>
 <button class="btn claro dentro" data-album="dep" data-k="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Recorrela por dentro<small>14 segundos de video</small></span></button></div>
 <div class="datos" data-ve><h3><span class="r"><span>Departamento</span></span></h3><p class="q">Para familias, hasta 6 personas</p>
 <ul><li style="--i:0">Entrepiso de troncos con cama matrimonial</li><li style="--i:1">Camas de una plaza en la planta baja</li><li style="--i:2">Microondas, heladera y utensilios</li><li style="--i:3">Aire acondicionado, calefacción y balcón</li></ul>
 <div class="minis"><button class="mini" data-album="dep" data-k="3"><img src="img/dep-cuchetas-720.webp" srcset="img/dep-cuchetas-480.webp 480w,img/dep-cuchetas-720.webp 720w,img/dep-cuchetas-1200.webp 1200w" sizes="(min-width:900px) 18vw,(min-resolution:2.8dppx) 36vw,(min-resolution:2.1dppx) 32vw,48vw" width="720" height="960" alt="" loading="lazy" decoding="async" style="background:#8d604e"><span>Las cuchetas</span></button><button class="mini" data-album="dep" data-k="5"><img src="img/dep-cocina-720.webp" srcset="img/dep-cocina-480.webp 480w,img/dep-cocina-720.webp 720w,img/dep-cocina-1200.webp 1200w" sizes="(min-width:900px) 18vw,(min-resolution:2.8dppx) 36vw,(min-resolution:2.1dppx) 32vw,48vw" width="720" height="1046" alt="" loading="lazy" decoding="async" style="background:#967052"><span>La cocina</span></button></div>
-<div class="acc"><a class="btn claro" data-cuarto="Departamento" href="https://wa.me/5493546524607" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Consultar tarifa</a><button class="btn hueco" data-album="dep" data-k="1">Ver las 4 fotos</button></div></div>
+<div class="acc"><a class="btn claro" data-cuarto="Departamento" href="https://wa.me/5493546571440" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Consultar tarifa</a><button class="btn hueco" data-album="dep" data-k="1">Ver las 4 fotos</button></div></div>
 </article>
 </section>
 
@@ -571,17 +575,19 @@ var f=new FontFace(l[0],a.buffer,{weight:l[1]});document.fonts.add(f);f.load()}c
 <section class="cierre" id="cierre"><div class="cielo"><picture><source media="(orientation:portrait)" srcset="img/atardecer-m-760.webp" width="760" height="1239"><img src="img/atardecer-1400.webp" srcset="img/atardecer-1400.webp 1400w,img/atardecer-2200.webp 2200w" sizes="max(100vw,134vh)" width="1400" height="1050" alt="Atardecer rojo en Villa General Belgrano" loading="lazy" decoding="async"></picture>
 <div class="viento" aria-hidden="true" data-ve><i style="--i:0"><b><svg viewBox="-10 -20 1220 475"><use href="#t0"/></svg></b></i><i style="--i:1"><b><svg viewBox="-10 -20 1220 475"><use href="#t1"/></svg></b></i><i style="--i:2"><b><svg viewBox="-10 -20 1220 475"><use href="#t2"/></svg></b></i></div>
 <img class="cedro" src="img/cedro-680.webp" alt="" width="680" height="519" loading="lazy" decoding="async"></div>
-<div class="cta" data-ve><h2><span class="r"><span style="--i:0">Contanos</span></span> <span class="r"><span style="--i:1">cuándo</span></span> <span class="r"><span style="--i:2">venís</span></span> <span class="r"><span style="--i:3">y</span></span> <span class="r"><span style="--i:4">te</span></span> <span class="r"><span style="--i:5">pasamos</span></span> <span class="r"><span style="--i:6">la</span></span> <span class="r"><span style="--i:7">tarifa</span></span></h2><a class="btn claro" data-wa href="https://wa.me/5493546524607" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Consultar por WhatsApp</a></div></section>
+<div class="cta" data-ve><h2><span class="r"><span style="--i:0">Contanos</span></span> <span class="r"><span style="--i:1">cuándo</span></span> <span class="r"><span style="--i:2">venís</span></span> <span class="r"><span style="--i:3">y</span></span> <span class="r"><span style="--i:4">te</span></span> <span class="r"><span style="--i:5">pasamos</span></span> <span class="r"><span style="--i:6">la</span></span> <span class="r"><span style="--i:7">tarifa</span></span></h2><a class="btn claro" data-wa href="https://wa.me/5493546571440" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Consultar por WhatsApp</a></div></section>
 </main>
 
 <footer>
 <img class="logo" src="logo/logo-blanco.svg" width="190" height="158" alt="Vientos de Belgrano, posada" loading="lazy" decoding="async">
 <div><h3>Dónde estamos</h3>Boulevard Lago Traful 80<br>Villa General Belgrano<br>Córdoba, Argentina</div>
-<div><h3>Contacto</h3><a href="tel:+5493546524607">(03546) 15-524607</a><br><a href="tel:+5493546571440">(03546) 15-571440</a><br><a href="mailto:vientosdebelgrano.posada@gmail.com">vientosdebelgrano.posada<wbr>@gmail.com</a></div>
+<div><h3>Contacto</h3><a href="tel:+5493546571440">(03546) 15-571440</a><br><a href="tel:+5493546524607">(03546) 15-524607</a><br><a href="mailto:vientosdebelgrano.posada@gmail.com">vientosdebelgrano.posada<wbr>@gmail.com</a></div>
 <div><h3>Seguinos</h3><a href="https://www.instagram.com/vientosdebelgrano/" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.facebook.com/VientosdeBelgrano" target="_blank" rel="noopener">Facebook</a></div>
-<p class="legal">Versión de demostración. Los datos de cada alojamiento se confirman antes de publicar.<br><button id="mov">Ver sin animaciones</button></p>
+<div class="legal"><p>© Posada Vientos de Belgrano. Versión de demostración: los datos de cada alojamiento se confirman antes de publicar.</p>
+<ul><li><a href="legales.html#privacidad">Privacidad</a></li><li><a href="legales.html#uso">Términos de uso</a></li><li><a href="https://autogestion.produccion.gob.ar/consumidores" target="_blank" rel="noopener">Defensa del Consumidor</a></li><li><button id="mov">Ver sin animaciones</button></li></ul>
+<a class="firma" href="https://www.instagram.com/vektro.ar/" target="_blank" rel="noopener" aria-label="Diseñada por Vektro. Instagram: @vektro.ar">Diseñada por <svg xmlns="http://www.w3.org/2000/svg" viewBox="547.5 291 1092.5 119.8" aria-hidden="true"><path fill="#F2F0F1" fill-rule="evenodd" d="M547.5 291.5H601.5L679.5 402L674 410.5H629.3Z M778 291.5H927.5V317H810V338H917.5V361.5H810V384H927.5V410.5H778Z M949 291.5H980V338H993.5L1063.5 291.5H1112L1023.5 347L1116.5 410.5H1069.5L995.5 361L980 367.3V410.5H949Z M1124 291.5H1278.5V317.5H1215.8V410.5H1185V317.5H1124Z M1297 291.5H1411C1440 291.5 1455.5 305.5 1455.5 329.3C1455.5 350 1443.5 363.5 1421.5 366.5L1409.5 367L1462 410.5H1418.5L1368.8 367H1328V410.5H1297ZM1328 317.5V343.5H1411C1420.5 343.5 1425.8 339 1425.8 330.5C1425.8 322 1420.5 317.5 1411 317.5Z M1534 291.2H1579C1620 291.2 1640 311 1640 351C1640 391 1620 410.8 1579 410.8H1534C1493 410.8 1472.7 391 1472.7 351C1472.7 311 1493 291.2 1534 291.2ZM1534 317.5C1512 317.5 1503 327.5 1503 351C1503 374.5 1512 384.3 1534 384.3H1578.5C1600.5 384.3 1609.3 374.5 1609.3 351C1609.3 327.5 1600.5 317.5 1578.5 317.5Z"/><path fill="#A17BFF" d="M703.7 291H760L711 359.5H654.7Z"/></svg><span>@vektro.ar</span></a></div>
 </footer>
-<a class="btn fijo fuera" id="fijo" data-wa href="https://wa.me/5493546524607" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Consultar por WhatsApp</a>
+<a class="btn fijo fuera" id="fijo" data-wa href="https://wa.me/5493546571440" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Consultar por WhatsApp</a>
 
 <div id="rafaga" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
 
@@ -591,7 +597,7 @@ var f=new FontFace(l[0],a.buffer,{weight:l[1]});document.fonts.add(f);f.load()}c
 <div class="v-bot"><button id="v-ant" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button id="v-sig" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button><a class="btn claro" id="v-wa"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Consultar por WhatsApp</a></div></div>
 <button class="cerrar" id="cerrar" aria-label="Cerrar las fotos"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 </div>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Posada Vientos de Belgrano","url":"https://vientosdebelgrano.com/","image":"https://vientosdebelgrano.com/img/compartir.jpg","telephone":"+54 9 3546 52-4607","email":"vientosdebelgrano.posada@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Boulevard Lago Traful 80","addressLocality":"Villa General Belgrano","addressRegion":"Córdoba","addressCountry":"AR"},"geo":{"@type":"GeoCoordinates","latitude":-31.964496,"longitude":-64.556051},"petsAllowed":false,"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Desayuno incluido","value":true},{"@type":"LocationFeatureSpecification","name":"Wi-Fi","value":true},{"@type":"LocationFeatureSpecification","name":"Pileta","value":true},{"@type":"LocationFeatureSpecification","name":"Cochera cubierta","value":true},{"@type":"LocationFeatureSpecification","name":"Asador","value":true}],"sameAs":["https://www.instagram.com/vientosdebelgrano/","https://www.facebook.com/VientosdeBelgrano"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Posada Vientos de Belgrano","url":"https://vientosdebelgrano.com/","image":"https://vientosdebelgrano.com/img/compartir.jpg","telephone":"+54 9 3546 57-1440","email":"vientosdebelgrano.posada@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Boulevard Lago Traful 80","addressLocality":"Villa General Belgrano","addressRegion":"Córdoba","addressCountry":"AR"},"geo":{"@type":"GeoCoordinates","latitude":-31.964496,"longitude":-64.556051},"petsAllowed":false,"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Desayuno incluido","value":true},{"@type":"LocationFeatureSpecification","name":"Wi-Fi","value":true},{"@type":"LocationFeatureSpecification","name":"Pileta","value":true},{"@type":"LocationFeatureSpecification","name":"Cochera cubierta","value":true},{"@type":"LocationFeatureSpecification","name":"Asador","value":true}],"sameAs":["https://www.instagram.com/vientosdebelgrano/","https://www.facebook.com/VientosdeBelgrano"]}</script>
 <script src="js/pagina.js" defer></script>
 </body>
 </html>

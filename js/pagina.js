@@ -107,7 +107,7 @@ document.addEventListener('click', e => {
 });
 
 /* ---------- consulta por WhatsApp ---------- */
-const TEL = '5493546524607', wa = t => `https://wa.me/${TEL}?text=${encodeURIComponent(t)}`;
+const TEL = '5493546571440', wa = t => `https://wa.me/${TEL}?text=${encodeURIComponent(t)}`;
 const S = { a: null, b: null, n: 2 };              // llegada, salida, personas
 const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
