@@ -51,7 +51,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;bo
 .saltar:focus{left:0}
 
 /* ventanita por la que suben los títulos */
-.r{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.17em;margin-bottom:-.17em}
+/* el recorte de los títulos es solo arriba y abajo: a los costados hay margen, porque el navegador puede medir el ancho con la letra provisoria */
+.r{display:inline-block;clip-path:inset(0 -1em);vertical-align:top;padding-bottom:.17em;margin-bottom:-.17em}
 .r>span{display:inline-block}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:6px;background:var(--marron);color:#fff;font:600 16px/1.2 var(--b);text-decoration:none;white-space:nowrap;transition:transform .2s var(--cu)}
@@ -168,7 +169,8 @@ select.caja{-webkit-appearance:none;appearance:none;padding-right:34px;text-over
 .rev .dentro{left:auto;right:24px}
 .datos{align-self:center;width:100%;max-width:660px;padding:clamp(36px,5vw,72px) var(--g) calc(var(--ola) + clamp(34px,4vw,60px))}
 .rev .datos{margin-left:auto}
-.cuarto h3{font-size:clamp(46px,6.1vw,94px)}
+/* la palabra más larga, Departamento, mide 6,6 veces la letra: el tamaño sale del ancho real de la columna */
+.cuarto h3{font-size:clamp(42px,min(6.1vw,calc((min(660px,50vw) - 2*var(--g))/6.7)),94px)}
 .cuarto .q{margin-top:6px;font-size:20px}
 .cuarto li{padding:10px 0;border-bottom:1px solid #ffffff5c}
 .cuarto ul{margin:18px 0 22px}
@@ -433,6 +435,7 @@ body{font-size:17px}
 .cuarto{display:block;min-height:0}
 .vista{height:116vw;max-height:80vh}
 .dentro,.rev .dentro{left:var(--g);right:auto;bottom:18px}
+.cuarto h3{font-size:clamp(42px,calc((100vw - 2*var(--g))/6.7),76px)}
 .datos{max-width:none;padding-top:24px;padding-bottom:calc(var(--ola) + 34px)}
 .mini{height:33vw}
 .hojas{display:grid;grid-template-columns:1fr 1fr;gap:6px}
