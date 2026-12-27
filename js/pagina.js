@@ -182,17 +182,30 @@ const hojas = $$('.hoja'), enFila = matchMedia('(min-width:900px)');
 const abrirHoja = i => hojas.forEach((h, j) => { h.classList.toggle('abierta', j === i); h.classList.toggle('corre', j > i); });
 hojas.forEach((h, i) => { h.onpointerenter = e => { if (e.pointerType === 'mouse') abrirHoja(i); }; h.onfocus = () => abrirHoja(i); });
 
+let album = null;
+/* ---------- la pileta: el video corre solo mientras se ve ---------- */
+const vivo = $('vivo'), pausa = $('pausa'), ahorra = navigator.connection && navigator.connection.saveData;
+if (vivo && vigia && !ahorra) {
+  let quiso = true, cerca = false;
+  const seguir = () => { if (cerca && quiso && !album && !document.hidden) { if (!vivo.src) vivo.src = `video/pil-lazo-${innerWidth < 900 ? 540 : 900}.mp4`; vivo.play().catch(() => { }); } else vivo.pause(); };
+  vivo.muted = true; vivo.addEventListener('playing', () => { vivo.classList.add('va'); pausa.hidden = false; });
+  pausa.onclick = () => { quiso = vivo.paused; pausa.classList.toggle('quieta', !quiso); pausa.setAttribute('aria-label', quiso ? 'Pausar el video de la pileta' : 'Reproducir el video de la pileta'); seguir(); };
+  new IntersectionObserver(l => { cerca = l[l.length - 1].isIntersecting; seguir(); }, { rootMargin: '120px 0px' }).observe(vivo.parentNode);
+  document.addEventListener('visibilitychange', seguir); document.addEventListener('visor', seguir);
+}
+
 /* ---------- visor de fotos ---------- */
-const T3 = [480, 720, 1200], TL = [480, 720, 960, 1600], APAISADAS = ['pileta', 'desayunador', 'arroyo', 'lago', 'pueblo', 'tren', 'caballos', 'centro'];
+const T3 = [480, 720, 1200], TL = [480, 720, 960, 1600], APAISADAS = ['pileta', 'pil-flores', 'terraza', 'arroyo', 'lago', 'pueblo', 'tren', 'caballos', 'centro'];
 const ALBUM = {
-  std: { n: 'Habitación Standard', c: '#24564a', l: [['v', 'std', 'Recorrido'], ['f', 'std-cama', 'La cama', T3], ['f', 'std-escritorio', 'El escritorio', T3], ['f', 'std-otra', 'Otra Standard', T3], ['f', 'std-bano', 'El baño', T3]] },
-  sup: { n: 'Habitación Superior', c: '#434c30', l: [['v', 'sup', 'Recorrido'], ['f', 'sup-cama', 'La cama', T3], ['f', 'sup-balcon', 'Hacia el balcón', T3], ['f', 'sup-bano', 'El hidromasaje', T3]] },
-  dep: { n: 'Departamento', c: '#762617', l: [['v', 'dep1', 'Planta baja'], ['v', 'dep2', 'Entrepiso'], ['f', 'dep-comedor', 'El comedor', T3], ['f', 'dep-cuchetas', 'Las cuchetas', T3], ['f', 'dep-escalera', 'La escalera', T3], ['f', 'dep-cocina', 'La cocina', T3]] },
-  pos: { n: 'La posada', c: '#46280a', l: [['f', 'pileta', 'Pileta', TL], ['f', 'living', 'Sala del hogar', T3], ['f', 'desayunador', 'Salón desayunador', [480, 720, 1080]], ['f', 'galeria', 'Galería', T3], ['f', 'quincho', 'Quincho', T3], ['f', 'casita', 'Casita de madera', T3], ['f', 'rincon', 'Jardín', T3]] },
+  std: { n: 'Habitación Standard', c: '#24564a', l: [['v', 'std-b', 'Recorrido', 1080], ['v', 'std2', 'Otra Standard', 1080], ['f', 'std-luz', 'La cama', T3], ['f', 'std-vista', 'Desde la puerta', T3], ['f', 'std-amarilla', 'Otra Standard', T3], ['f', 'std-cama', 'Toda la habitación', T3], ['f', 'std-escritorio', 'El escritorio', T3], ['f', 'std-bano', 'El baño', T3]] },
+  sup: { n: 'Habitación Superior', c: '#434c30', l: [['v', 'sup-b', 'Recorrido', 720], ['f', 'sup-cama', 'La cama', T3], ['f', 'sup-balcon', 'Hacia el balcón', T3], ['f', 'sup-noche', 'Con las luces encendidas', T3], ['f', 'sup-bano', 'El hidromasaje', T3]] },
+  dep: { n: 'Departamento', c: '#762617', l: [['v', 'dep1-b', 'Planta baja', 720], ['v', 'dep2-b', 'Entrepiso', 720], ['f', 'dep-planta', 'La planta baja', T3], ['f', 'dep-literas', 'Las cuchetas', T3], ['f', 'dep-entrepiso', 'El entrepiso', T3], ['f', 'dep-comedor', 'Otro departamento', T3], ['f', 'dep-cuchetas', 'Otras cuchetas', T3], ['f', 'dep-escalera', 'La escalera', T3], ['f', 'dep-cocina', 'La cocina', T3]] },
+  pil: { n: 'Pileta', c: '#0c5267', l: [['v', 'pil', 'La pileta', 1080], ['f', 'pil-flores', 'Junto al quincho', TL], ['f', 'pil-sol', 'Las reposeras', T3], ['f', 'pileta', 'Vista desde el jardín', TL]] },
+  pos: { n: 'La posada', c: '#46280a', l: [['f', 'terraza', 'Terrazas', TL], ['f', 'living', 'Sala del hogar', T3], ['f', 'desayuno', 'Salón desayunador', T3], ['f', 'galeria', 'Galería', T3], ['f', 'quincho-verde', 'Quincho', T3], ['f', 'casita', 'Casita de madera', T3], ['f', 'pergola', 'Jardín', T3]] },
   sie: { n: 'Alrededores', c: '#46280a', l: [['f', 'arroyo', 'El otoño en los arroyos', TL], ['f', 'paseo', 'Paseo de los Arroyos', T3], ['f', 'lago', 'Una tarde en el lago', TL], ['f', 'centro', 'La calle principal, de noche', TL], ['f', 'tren', 'El trencito del pueblo', TL], ['f', 'caballos', 'Caballos al pie de las sierras', TL], ['f', 'pueblo', 'El pueblo, desde el cerro', [720, 1600, 2400]]] }
 };
 const visor = $('visor'), rollo = $('rollo'), resto = [barra, document.querySelector('main'), document.querySelector('footer'), fijo];
-let album = null, cual = -1, vuelve = null, guardia = null;
+let cual = -1, vuelve = null, guardia = null;
 const actual = () => Math.round(rollo.scrollLeft / rollo.clientWidth);
 function mirar() {
   const k = actual(); if (k === cual || !album) return; cual = k; const l = album.l;
@@ -202,10 +215,10 @@ function mirar() {
 const pasar = k => rollo.scrollTo({ left: k * rollo.clientWidth, behavior: M ? 'smooth' : 'auto' });
 function abrirVisor(id, k) {
   album = ALBUM[id]; cual = -1; vuelve = document.activeElement; visor.style.setProperty('--c', album.c); $('v-nom').textContent = album.n;
-  enlazar($('v-wa'), id === 'pos' || id === 'sie' ? wa('Hola, quería hacer una consulta sobre la posada.') : mensaje(album.n));
-  const chico = innerWidth < 900 ? 480 : 720;
+  enlazar($('v-wa'), id === 'pos' || id === 'sie' || id === 'pil' ? wa('Hola, quería hacer una consulta sobre la posada.') : mensaje(album.n));
+  const mejor = a => innerWidth < 900 ? 720 : a;
   rollo.innerHTML = album.l.map(([t, f, n, a]) => t === 'v'
-    ? `<figure><video src="video/${f}-${chico}.mp4" poster="img/v-${f}.webp" width="${chico}" height="${Math.round(chico * 16 / 9)}" muted playsinline preload="none" aria-label="Recorrido en video: ${n}"></video><button class="rep">Reproducir</button></figure>`
+    ? `<figure><video src="video/${f}-${mejor(a)}.mp4" poster="img/v-${f}.webp" width="720" height="1280" muted playsinline preload="none" aria-label="Recorrido en video: ${n}"></video><button class="rep">Reproducir</button></figure>`
     : `<figure><img src="img/${f}-${a[0]}.webp" srcset="${a.map(w => `img/${f}-${w}.webp ${w}w`).join()}" sizes="(orientation:portrait) and (min-resolution:2.5dppx) 72vw,(orientation:portrait) 100vw,${APAISADAS.includes(f) ? 118 : 72}vh" alt="${n}, ${album.n}" loading="lazy" decoding="async"></figure>`).join('');
   $$('video', rollo).forEach((v, i, todos) => {
     v.muted = true; const b = v.parentNode.querySelector('.rep');
@@ -214,13 +227,13 @@ function abrirVisor(id, k) {
     b.onclick = () => v.paused ? v.play().catch(() => { }) : v.pause();
   });
   visor.hidden = false; rollo.scrollLeft = k * rollo.clientWidth; mirar();
-  R.classList.add('tapado'); resto.forEach(e => e.inert = true); $('cerrar').focus({ preventScroll: true });
+  document.dispatchEvent(new Event('visor')); R.classList.add('tapado'); resto.forEach(e => e.inert = true); $('cerrar').focus({ preventScroll: true });
   dosCuadros(() => visor.classList.add('ab'));
   if (album.l[k][0] === 'v') rollo.children[k].querySelector('video').play().catch(() => { });
   if (window.CloseWatcher) try { guardia = new CloseWatcher(); guardia.onclose = () => { guardia = null; cerrarVisor(); }; } catch (e) { guardia = null; }   // el botón Atrás cierra las fotos
 }
 function cerrarVisor() {
-  if (!album) return; album = null; if (guardia) { const g = guardia; guardia = null; g.destroy(); }
+  if (!album) return; album = null; document.dispatchEvent(new Event('visor')); if (guardia) { const g = guardia; guardia = null; g.destroy(); }
   visor.classList.remove('ab'); R.classList.remove('tapado'); resto.forEach(e => e.inert = false); $$('video', rollo).forEach(v => v.pause());
   if (vuelve && vuelve.focus) vuelve.focus({ preventScroll: true });
   setTimeout(() => { if (!album) { visor.hidden = true; rollo.innerHTML = ''; } }, M ? 260 : 0);
