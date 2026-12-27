@@ -115,7 +115,7 @@ const fecha = s => { const [y, m, d] = s.split('-').map(Number); return new Date
 const lindo = s => s.split('-').reverse().join('/'), corto = s => { const d = fecha(s); return `${d.getDate()} ${MES[d.getMonth()].slice(0, 3)}`; };
 const enlazar = (a, u) => { a.href = u; a.target = '_blank'; a.rel = 'noopener'; };
 function mensaje(cuarto) {
-  const l = ['Hola, quería consultar tarifa y disponibilidad.'];
+  const l = ['Hola, quería consultar la tarifa y la disponibilidad.'];
   if (S.a && S.b) l.push(`Llegada: ${lindo(S.a)}`, `Salida: ${lindo(S.b)}`, S.n + (S.n === 1 ? ' persona' : ' personas'));
   if (cuarto) l.push(`Alojamiento: ${cuarto}`);
   return wa(l.join('\n'));
@@ -189,7 +189,7 @@ const ALBUM = {
   sup: { n: 'Habitación Superior', c: '#434c30', l: [['v', 'sup', 'Recorrido'], ['f', 'sup-cama', 'La cama', T3], ['f', 'sup-balcon', 'Hacia el balcón', T3], ['f', 'sup-bano', 'El hidromasaje', T3]] },
   dep: { n: 'Departamento', c: '#762617', l: [['v', 'dep1', 'Planta baja'], ['v', 'dep2', 'Entrepiso'], ['f', 'dep-comedor', 'El comedor', T3], ['f', 'dep-cuchetas', 'Las cuchetas', T3], ['f', 'dep-escalera', 'La escalera', T3], ['f', 'dep-cocina', 'La cocina', T3]] },
   pos: { n: 'La posada', c: '#46280a', l: [['f', 'pileta', 'Pileta', TL], ['f', 'living', 'Sala del hogar', T3], ['f', 'desayunador', 'Salón desayunador', [480, 720, 1080]], ['f', 'galeria', 'Galería', T3], ['f', 'quincho', 'Quincho', T3], ['f', 'casita', 'Casita de madera', T3], ['f', 'rincon', 'Jardín', T3]] },
-  sie: { n: 'Alrededores', c: '#46280a', l: [['f', 'arroyo', 'El otoño en los arroyos', TL], ['f', 'paseo', 'Paseo de los Arroyos', T3], ['f', 'lago', 'Tarde de lago', TL], ['f', 'centro', 'La calle principal, de noche', TL], ['f', 'tren', 'El trencito del pueblo', TL], ['f', 'caballos', 'Caballos al pie de las sierras', TL], ['f', 'pueblo', 'El pueblo, desde el cerro', [720, 1600, 2400]]] }
+  sie: { n: 'Alrededores', c: '#46280a', l: [['f', 'arroyo', 'El otoño en los arroyos', TL], ['f', 'paseo', 'Paseo de los Arroyos', T3], ['f', 'lago', 'Una tarde en el lago', TL], ['f', 'centro', 'La calle principal, de noche', TL], ['f', 'tren', 'El trencito del pueblo', TL], ['f', 'caballos', 'Caballos al pie de las sierras', TL], ['f', 'pueblo', 'El pueblo, desde el cerro', [720, 1600, 2400]]] }
 };
 const visor = $('visor'), rollo = $('rollo'), resto = [barra, document.querySelector('main'), document.querySelector('footer'), fijo];
 let album = null, cual = -1, vuelve = null, guardia = null;
