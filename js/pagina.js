@@ -5,7 +5,7 @@
 'use strict';
 const R = document.documentElement, $ = i => document.getElementById(i), $$ = (s, e) => [...(e || document).querySelectorAll(s)];
 const M = R.classList.contains('anima');          // false solo si eligió "Ver sin animaciones"
-const compu = () => innerWidth > 1000, dosCuadros = f => requestAnimationFrame(() => requestAnimationFrame(f));
+const compu = () => innerWidth > 1160, dosCuadros = f => requestAnimationFrame(() => requestAnimationFrame(f));
 clearTimeout(window.salva);
 
 /* ---------- aparecer: una vez y queda ---------- */
@@ -40,11 +40,11 @@ if (vigia) {
 }
 
 /* ---------- barra ---------- */
-const barra = $('barra'), enlaces = $$('nav a'), raya = $('raya'), SEC = ['habitaciones', 'posada', 'alrededores', 'llegar'];
+const barra = $('barra'), enlaces = $$('nav a'), raya = $('raya'), SEC = ['habitaciones', 'posada', 'actividades', 'vgb', 'traslados', 'llegar', 'opiniones'];
 const marca = document.createElement('i'); marca.style.cssText = 'position:absolute;left:0;top:0;width:1px;height:48px'; $('inicio').append(marca);
 new IntersectionObserver(l => barra.classList.toggle('solido', !l[l.length - 1].isIntersecting)).observe(marca);
 let activa = -1, sobre = -1, medidas = [];
-function medir() { medidas = enlaces.map(a => [a.offsetLeft + 14, a.offsetWidth - 28]); rayar(); }
+function medir() { medidas = enlaces.map(a => [a.offsetLeft + 9, a.offsetWidth - 18]); rayar(); }
 function rayar() { const m = medidas[sobre >= 0 ? sobre : activa]; if (m) raya.style.transform = `translateX(${m[0]}px) scaleX(${(m[1] / 80).toFixed(3)})`; raya.style.opacity = m ? 1 : 0; }
 enlaces.forEach((a, i) => { a.onpointerenter = () => { sobre = i; rayar(); }; a.onfocus = a.onpointerenter; a.onblur = () => { sobre = -1; rayar(); }; });
 $$('nav')[0].onpointerleave = () => { sobre = -1; rayar(); };
@@ -55,18 +55,18 @@ function activar(i) {
 }
 barra.addEventListener('animationend', e => { if (e.target.matches('.iso')) barra.classList.remove('soplo'); });
 $$('.marca')[0].onpointerenter = () => barra.classList.add('soplo');
-const donde = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) activar(SEC.indexOf(e.target.id)); }), { rootMargin: '-45% 0px -54% 0px' });
-['inicio', ...SEC, 'cierre'].forEach(i => donde.observe($(i)));
+const donde = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) activar(SEC.indexOf(e.target.id === 'alrededores' ? 'vgb' : e.target.id)); }), { rootMargin: '-45% 0px -54% 0px' });
+['inicio', ...SEC, 'alrededores', 'cierre'].forEach(i => donde.observe($(i)));
 addEventListener('resize', medir); addEventListener('load', medir); medir();
 
 /* el botón fijo del celular se corre cuando ya hay otro a la vista */
 const fijo = $('fijo'), tapan = new Set();
 const conBoton = new IntersectionObserver(l => { l.forEach(e => e.isIntersecting ? tapan.add(e.target) : tapan.delete(e.target)); fijo.classList.toggle('fuera', tapan.size > 0); }, { rootMargin: '0px 0px -60px 0px' });
-[$('consulta'), $('cierre'), document.querySelector('footer'), ...$$('.acc')].forEach(e => conBoton.observe(e));
+[$('consulta'), document.querySelector('.resena'), $('cierre'), document.querySelector('footer'), ...$$('.acc')].forEach(e => conBoton.observe(e));
 
 /* ---------- ir a una sección ---------- */
-const COLOR = { inicio: '#2468b4', habitaciones: '#2f6b5c', posada: '#96321f', alrededores: '#5d350e', llegar: '#2468b4' };
-const NOMBRE = { inicio: 'Inicio', habitaciones: 'Habitaciones', posada: 'La posada', alrededores: 'Alrededores', llegar: 'Cómo llegar' };
+const COLOR = { inicio: '#2468b4', habitaciones: '#2f6b5c', posada: '#96321f', actividades: '#4a5a22', vgb: '#5d350e', traslados: '#0f6781', alrededores: '#5d350e', llegar: '#2468b4', opiniones: '#96321f' };
+const NOMBRE = { inicio: 'Inicio', habitaciones: 'Habitaciones', posada: 'La posada', actividades: 'Actividades', vgb: 'El pueblo', traslados: 'Traslados', alrededores: 'El pueblo', llegar: 'Cómo llegar', opiniones: 'Opiniones' };
 function saltar(id) {
   const h = $(id).querySelector('h2'), aire = barra.offsetHeight + (compu() ? 44 : 26);
   const y = () => id === 'inicio' || !h ? 0 : Math.round(h.getBoundingClientRect().top + scrollY - aire + (parseFloat(getComputedStyle(h).paddingTop) || 0));
@@ -177,6 +177,9 @@ $('form').onsubmit = e => {
   avisar('Tu consulta está lista. '); $('aviso').append(l); l.click();
 };
 
+/* ---------- botones que ya llevan su pregunta escrita ---------- */
+$$('[data-pide]').forEach(a => enlazar(a, wa(a.dataset.pide)));
+
 /* ---------- la posada: en compu, pasar por encima abre cada hoja ---------- */
 const hojas = $$('.hoja'), enFila = matchMedia('(min-width:900px)');
 const abrirHoja = i => hojas.forEach((h, j) => { h.classList.toggle('abierta', j === i); h.classList.toggle('corre', j > i); });
@@ -195,14 +198,19 @@ if (vivo && vigia && !ahorra) {
 }
 
 /* ---------- visor de fotos ---------- */
-const T3 = [480, 720, 1200], TL = [480, 720, 960, 1600], APAISADAS = ['pileta', 'pil-flores', 'terraza', 'arroyo', 'lago', 'pueblo', 'tren', 'caballos', 'centro'];
+const T3 = [480, 720, 1200], TL = [480, 720, 960, 1600], APAISADAS = ['aerea', 'aerea2', 'cerro', 'd-fuente', 'pileta', 'pil-flores', 'terraza', 'arroyo', 'lago', 'pueblo', 'tren', 'caballos', 'centro'];
 const ALBUM = {
-  std: { n: 'Habitación Standard', c: '#24564a', l: [['v', 'std-b', 'Recorrido', 1080], ['v', 'std2', 'Otra Standard', 1080], ['f', 'std-luz', 'La cama', T3], ['f', 'std-vista', 'Desde la puerta', T3], ['f', 'std-amarilla', 'Otra Standard', T3], ['f', 'std-cama', 'Toda la habitación', T3], ['f', 'std-escritorio', 'El escritorio', T3], ['f', 'std-bano', 'El baño', T3]] },
-  sup: { n: 'Habitación Superior', c: '#434c30', l: [['v', 'sup-b', 'Recorrido', 720], ['f', 'sup-cama', 'La cama', T3], ['f', 'sup-balcon', 'Hacia el balcón', T3], ['f', 'sup-noche', 'Con las luces encendidas', T3], ['f', 'sup-bano', 'El hidromasaje', T3]] },
-  dep: { n: 'Departamento', c: '#762617', l: [['v', 'dep-a', 'Planta baja', 1080], ['v', 'dep-c', 'Entrepiso', 1080], ['v', 'dep-b', 'Salida al jardín', 1080], ['f', 'dep-planta', 'La planta baja', T3], ['f', 'dep-literas', 'Las cuchetas', T3], ['f', 'dep-entrepiso', 'El entrepiso', T3], ['f', 'dep-comedor', 'Otro departamento', T3], ['f', 'dep-cuchetas', 'Otras cuchetas', T3], ['f', 'dep-escalera', 'La escalera', T3], ['f', 'dep-cocina', 'La cocina', T3]] },
-  pil: { n: 'Pileta', c: '#0c5267', l: [['v', 'pil', 'La pileta', 1080], ['f', 'pil-flores', 'Junto al quincho', TL], ['f', 'pil-sol', 'Las reposeras', T3], ['f', 'pileta', 'Vista desde el jardín', TL]] },
-  pos: { n: 'La posada', c: '#46280a', l: [['f', 'terraza', 'Terrazas', TL], ['f', 'living', 'Sala del hogar', T3], ['f', 'desayuno', 'Salón desayunador', T3], ['f', 'galeria', 'Galería', T3], ['f', 'quincho-verde', 'Quincho', T3], ['f', 'casita', 'Casita de madera', T3], ['f', 'pergola', 'Jardín', T3]] },
-  sie: { n: 'Alrededores', c: '#46280a', l: [['f', 'arroyo', 'El otoño en los arroyos', TL], ['f', 'paseo', 'Paseo de los Arroyos', T3], ['f', 'lago', 'Una tarde en el lago', TL], ['f', 'centro', 'La calle principal, de noche', TL], ['f', 'tren', 'El trencito del pueblo', TL], ['f', 'caballos', 'Caballos al pie de las sierras', TL], ['f', 'pueblo', 'El pueblo, desde el cerro', [720, 1600, 2400]]] }
+  std: { n: 'Habitación Standard matrimonial', c: '#24564a', l: [['v', 'std-b', 'Recorrido', 1080], ['v', 'std2', 'Más opciones', 1080], ['f', 'std-luz', 'Cama', T3], ['f', 'std-vista', 'Desde la puerta', T3], ['f', 'std-amarilla', 'Más opciones', T3], ['f', 'std-cama', 'Toda la habitación', T3], ['f', 'std-escritorio', 'Escritorio', T3], ['f', 'std-bano', 'Baño', T3]] },
+  twi: { n: 'Habitación Standard twin', c: '#6f350f', l: [['v', 'tw', 'Recorrido', 1080], ['f', 'tw-camas', 'Dos camas', T3], ['f', 'tw-amplia', 'Toda la habitación', T3], ['f', 'tw-luz', 'Camas', T3]] },
+  sup: { n: 'Habitación Superior', c: '#434c30', l: [['v', 'sup-b', 'Recorrido', 720], ['f', 'sup-cama', 'Cama', T3], ['f', 'sup-balcon', 'Hacia el balcón', T3], ['f', 'sup-rincon', 'Escritorio y frigobar', T3], ['f', 'sup-bano', 'Hidromasaje', T3]] },
+  de4: { n: 'Departamento para 4', c: '#213e59', l: [['v', 'dep-a', 'Planta baja', 1080], ['v', 'dep-c', 'Entrepiso', 1080], ['v', 'dep-b', 'Salida al jardín', 1080], ['f', 'dep-planta', 'Planta baja', T3], ['f', 'dep-literas', 'Cuchetas', T3], ['f', 'dep-entrepiso', 'Entrepiso', T3]] },
+  de6: { n: 'Departamento para 5 o 6', c: '#762617', l: [['v', 'de6-a', 'Planta baja', 1080], ['f', 'dep-comedor', 'Comedor', T3], ['f', 'dep-cuchetas', 'Cuchetas', T3], ['f', 'dep-escalera', 'Escalera', T3], ['f', 'dep-cocina', 'Cocina', T3]] },
+  aer: { n: 'Desde el aire', c: '#2c3a1c', l: [['v', 'aereo', 'Sobre el jardín', 720], ['v', 'aereo2', 'Llegando desde las sierras', 720], ['f', 'aerea', 'La posada', [720, 1600, 2400]], ['f', 'aerea2', 'La posada y la pileta', TL]] },
+  act: { n: 'Actividades', c: '#39461a', l: [['v', 'camino', 'Caminata por las sierras', 720], ['f', 'cab-caballo', 'Por las sierras', T3], ['f', 'cab-jinete', 'Con guía', T3], ['f', 'cab-sombra', 'Entre los pastizales', T3], ['f', 'cab-valle', 'Vista al valle', T3], ['f', 'cab-sol', 'Al atardecer', T3], ['f', 'caminata', 'En lo alto de las sierras', [480, 720, 960]]] },
+  det: { n: 'Detalles', c: '#46280a', l: [['f', 'd-hortensias', 'Hortensias', T3], ['f', 'd-pajarera', 'Casita de pájaros', T3], ['f', 'd-fuente', 'Fuente', T3], ['f', 'd-duende', 'Duende', T3], ['f', 'jardin-tarde', 'Atardecer en el jardín', [480, 720, 960]], ['f', 'd-dalia', 'Dalias', T3], ['f', 'd-lena', 'Leña', T3], ['f', 'd-campanas', 'Campanitas', T3]] },
+  pil: { n: 'Pileta', c: '#0c5267', l: [['v', 'pil', 'Recorrido', 1080], ['f', 'pil-jardin', 'Reposeras y jardín', T3], ['f', 'pil-casa', 'Frente a la casa', [480, 720, 960]], ['f', 'pil-flores', 'Junto al quincho', TL], ['f', 'pil-sol', 'Reposeras', T3], ['f', 'pileta', 'Desde el jardín', TL]] },
+  pos: { n: 'La posada', c: '#46280a', l: [['f', 'terraza', 'Terrazas', TL], ['f', 'living', 'Sala del hogar', T3], ['f', 'desayuno', 'Salón desayunador', T3], ['f', 'galeria', 'Galería', T3], ['f', 'quincho-verde', 'Quincho', T3], ['f', 'casita', 'Casita de madera', T3], ['f', 'perg', 'Pérgola', [480, 720, 1080]], ['f', 'sillones', 'Jardín', T3]] },
+  sie: { n: 'Alrededores', c: '#46280a', l: [['f', 'arroyo', 'Otoño en los arroyos', TL], ['f', 'paseo', 'Paseo de los Arroyos', T3], ['f', 'lago', 'Tarde en el lago', TL], ['f', 'centro', 'Calle principal, de noche', TL], ['f', 'tren', 'Dorf Tour', TL], ['f', 'caballos', 'Caballos al pie de las sierras', TL], ['f', 'pueblo', 'El pueblo, desde el cerro', [720, 1600, 2400]], ['f', 'cerro', 'En la cima del cerro', TL]] }
 };
 const visor = $('visor'), rollo = $('rollo'), resto = [barra, document.querySelector('main'), document.querySelector('footer'), fijo];
 let cual = -1, vuelve = null, guardia = null;
@@ -215,7 +223,7 @@ function mirar() {
 const pasar = k => rollo.scrollTo({ left: k * rollo.clientWidth, behavior: M ? 'smooth' : 'auto' });
 function abrirVisor(id, k) {
   album = ALBUM[id]; cual = -1; vuelve = document.activeElement; visor.style.setProperty('--c', album.c); $('v-nom').textContent = album.n;
-  enlazar($('v-wa'), id === 'pos' || id === 'sie' || id === 'pil' ? wa('Hola, quería hacer una consulta sobre la posada.') : mensaje(album.n));
+  enlazar($('v-wa'), ['pos', 'sie', 'pil', 'act', 'det', 'aer'].includes(id) ? wa('Hola, quería hacer una consulta sobre la posada.') : mensaje(album.n));
   const mejor = a => innerWidth < 900 ? 720 : a;
   rollo.innerHTML = album.l.map(([t, f, n, a]) => t === 'v'
     ? `<figure><video src="video/${f}-${mejor(a)}.mp4" poster="img/v-${f}.webp" width="720" height="1280" muted playsinline preload="none" aria-label="Recorrido en video: ${n}"></video><button class="rep">Reproducir</button></figure>`
@@ -262,7 +270,7 @@ $('mov').textContent = M ? 'Ver sin animaciones' : 'Ver con animaciones';
 $('mov').onclick = () => { try { localStorage.setItem('mov', M ? 'no' : 'si'); } catch (e) { /* sin memoria no se puede recordar */ } location.reload(); };
 
 decir();
-{ const id = location.hash.slice(1); if (SEC.includes(id)) addEventListener('load', () => saltar(id)); }
+{ const id = location.hash.slice(1); if (SEC.includes(id) || id === 'alrededores') addEventListener('load', () => saltar(id)); }
 
 // Si la página se actualiza mientras alguien arma su consulta, no la pierde
 const hot = self.claude && self.claude.hot;
